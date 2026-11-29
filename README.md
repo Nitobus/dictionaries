@@ -7,7 +7,7 @@ sources, listed below with their authors and licenses.
 | File | Words | Translated into | Size |
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
-| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 109,815 words, 1,147,644 forms | English | 46 MB |
+| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 109,830 words, 1,147,669 forms | English | 48 MB |
 | [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,473 words, 101,593 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
@@ -131,7 +131,13 @@ below).
   should; must).
 - A noun whose meaning changes with its gender has an entry per gender (*el corte*, cut;
   *la corte*, court). Where both translate alike, the sense's note is added (*la capital*:
-  capital (city); *el capital*: capital).
+  capital (city); *el capital*: capital). Nouns of several words have their article too (*el fin
+  de semana*); a noun Wiktionary gives two genders, one of them qualified, takes the first
+  (*el calor*).
+- A shortened word takes the meaning of what it shortens (*goma*, from *goma de borrar*:
+  eraser; *el cumple*: birthday), unless that is a slur or a curse. The definition Wiktionary
+  adds after a female equivalent's translation is left out (*tía*: aunt), and so is a later
+  part of a gloss that explains how (*hablar*: to talk, speak — not "communicate using words").
 - A form with a meaning of its own beside its word's gets an entry: *hay* (there is, there
   are), *los hijos* (sons, children), *les* (to them), *peor* (worse).
 - Places whose English name is written otherwise are kept (*España*, Spain; *Londres*, London),
@@ -149,7 +155,10 @@ below).
   from sentences with the pronoun written apart (*se puso*: put on) and takes no slang sense.
 - Besides the main sense, up to two later senses that the English translations of the word's
   Tatoeba sentences use beyond chance, counted only in sentences that don't already show the main
-  sense (*tiempo*: time; weather; *banco*: bank; bench); content words only.
+  sense (*tiempo*: time; weather; *banco*: bank; bench); content words only, and never a
+  regional, vulgar or offensive sense. A noun whose spellings mostly belong to another word
+  (*partido*, also *partir*'s participle; *llama*, also *llamar*'s) is judged by every sentence
+  with them (*partido*: game, match; party; *entrada*: ticket; entrance).
 - Written by hand: *al* (to the), *del* (of the), which Wiktionary only describes as contractions.
 - Reflexive verbs and expressions with a reflexive pronoun (*darse cuenta*) are listed with every
   pronoun they take (`reflexives`); multiword expressions are keyed by their first word, and
@@ -214,7 +223,8 @@ All files share one schema (`reflexives` and `names` only in Spanish).
 | Table | Columns | What it holds |
 |---|---|---|
 | `entries` | `id`, `lemma`, `pos`, `display`, `forms`, `translation`, `importance`, `examples`, `level` | One row per word or expression. `display` is the dictionary form as learners see it (*att tala*, *to go*). `forms` is a JSON list of `[label, form]` pairs. `translation` is comma-separated, meanings separated by `; `. `level` is a CEFR level 1 (A1) – 6 (C2), 0 when unknown. Swedish only: `definition`, Lexin's Swedish explanation of a word it doesn't translate. |
-| `forms` | `form`, `entry_id`, `weak` | Every lowercased inflected form → its word. `weak = 1` marks a rare or secondary reading. |
+| `forms` | `form`, `entry_id`, `weak` | Every lowercased inflected form → its word. `weak = 1` marks a rare or secondary reading. Spanish also: `label`, the form's id in `labels`, 0 when none. |
+| `labels` | `id`, `label` | Spanish: what a form is, in Spanish grammar terms: *hablamos* → `Presente / Pretérito (nosotros)`, *casas* → `Plural`, *buena* → `Femenino`. |
 | `parts` | `form`, `entry_id` | Forms a word takes as the first part of a compound (Swedish). |
 | `phrases` | `head`, `rest`, `entry_id` | Multiword expressions by their first word, in any of its forms: `gave` + `up` → *give up*. A trailing `+inf` means the expression only counts before an infinitive. |
 | `reflexives` | `form`, `pronoun`, `entry_id` | Spanish: a verb form and the reflexive pronoun before it → the reflexive verb (`levanto` + `me` → *levantarse*). |
