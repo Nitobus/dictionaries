@@ -7,8 +7,8 @@ sources, listed below with their authors and licenses.
 | File | Words | Translated into | Size |
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
-| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 109,433 words, 1,146,837 forms | English | 46 MB |
-| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,473 words, 101,596 forms | Spanish | 13 MB |
+| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 109,815 words, 1,147,644 forms | English | 46 MB |
+| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,473 words, 101,593 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
 ## License
@@ -126,6 +126,12 @@ below).
   obsolete and dated senses are skipped. A word with no other sense may take a sense marked
   nonstandard, rare or colloquial for Latin America or Spain as a whole (*regresar*), never
   slang or one country's usage, and never when the word is a form of another or a name.
+- Translations of verbs begin with *to* once per sense (*nevar*: to snow; *ver*: to see, spot;
+  to watch), except where the English isn't a verb or is a note (*hay*: there is; *deber*:
+  should; must).
+- A noun whose meaning changes with its gender has an entry per gender (*el corte*, cut;
+  *la corte*, court). Where both translate alike, the sense's note is added (*la capital*:
+  capital (city); *el capital*: capital).
 - A form with a meaning of its own beside its word's gets an entry: *hay* (there is, there
   are), *los hijos* (sons, children), *les* (to them), *peor* (worse).
 - Places whose English name is written otherwise are kept (*España*, Spain; *Londres*, London),
@@ -162,6 +168,9 @@ below).
   words, the rare ones dropped by how often Tatoeba's Spanish uses them.
 - Lowercase nouns that in running text are nearly always a person's name are left out
   (*tom*: Tom).
+- Where Wiktionary has several entries of different origin for a word (*date*: the day, or the
+  fruit), the one the Spanish translations of Tatoeba's sentences point to comes first (*date*:
+  fecha; *tear*: lágrima).
 - Phrasal verbs get up to three meanings, in the order of how often the Spanish translations of
   Tatoeba's sentences show them (*give up*: rendirse; abandonar).
 - Constructions followed by an infinitive (*be going to*, *have to*) are marked `+inf`.
