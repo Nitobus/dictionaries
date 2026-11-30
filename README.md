@@ -7,8 +7,8 @@ sources, listed below with their authors and licenses.
 | File | Words | Translated into | Size |
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
-| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,181 words, 1,148,427 forms | English | 48 MB |
-| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,490 words, 101,613 forms | Spanish | 13 MB |
+| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,119 words, 1,148,056 forms | English | 48 MB |
+| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,470 words, 101,576 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
 ## License
@@ -203,6 +203,17 @@ below).
 - Up to two Tatoeba sentence pairs per word, chosen so their Spanish shows the translation, one
   per meaning first.
 - An importance score from how often Tatoeba's sentences use the word and its forms.
+
+**Reviewed common words (both dictionaries)**
+
+- The translations of the 5,000 commonest words of each dictionary (by wordfreq) were reviewed:
+  a model chose and ordered among the candidates the sources above give, and its choices were
+  checked against them and cross-checked by independent reviewers. About 900 translations per
+  dictionary changed (*su*: his, her, its, your, their; *deber*: must, should; to owe; *to know*:
+  saber, conocer). A few dozen words no source translates well were translated by hand and
+  checked the same way (*to quote*: citar; *distinto*: different), a handful of grammar words
+  carry a short note instead (*will*: futuro: -é, -ás, -á), and entries that are no words to
+  learn were removed (names filed as nouns, stray letters).
 
 **Finnish–Russian**
 
