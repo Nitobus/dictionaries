@@ -7,8 +7,8 @@ sources, listed below with their authors and licenses.
 | File | Words | Translated into | Size |
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
-| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 109,831 words, 1,147,675 forms | English | 48 MB |
-| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,501 words, 101,625 forms | Spanish | 13 MB |
+| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 109,827 words, 1,147,669 forms | English | 48 MB |
+| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,490 words, 101,613 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
 ## License
