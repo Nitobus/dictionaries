@@ -7,7 +7,7 @@ sources, listed below with their authors and licenses.
 | File | Words | Translated into | Size |
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
-| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,462 words, 1,148,978 forms | English | 48 MB |
+| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,181 words, 1,148,427 forms | English | 48 MB |
 | [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,490 words, 101,613 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
@@ -171,8 +171,11 @@ below).
 - Reflexive verbs and expressions with a reflexive pronoun (*darse cuenta*) are listed with every
   pronoun they take (`reflexives`); multiword expressions are keyed by their first word, and
   constructions followed by an infinitive (*ir a* + infinitive) are marked `+inf`.
-- Feminine nouns get their own entries where Wiktionary lists them as female forms
-  (*profesora*: teacher).
+- Feminine nouns get their own entries where Wiktionary lists them as female forms, translated
+  like the masculine noun (*profesora*: teacher; *científica*: scientist, not the adjective's
+  "scientific"); where the form is also an adjective's feminine, the adjective is read first
+  unless the sentences show the noun (*famosa*: famous). Names Spanish also writes small are
+  words (*la Navidad*: Christmas).
 - Up to two short Tatoeba sentence pairs per word as examples.
 - An importance score from how often Tatoeba's sentences use the word and its forms.
 
