@@ -7,7 +7,7 @@ sources, listed below with their authors and licenses.
 | File | Words | Translated into | Size |
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
-| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 109,827 words, 1,147,669 forms | English | 48 MB |
+| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,462 words, 1,148,978 forms | English | 48 MB |
 | [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,490 words, 101,613 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
@@ -134,6 +134,8 @@ below).
   capital (city); *el capital*: capital). Nouns of several words have their article too (*el fin
   de semana*); a noun Wiktionary gives two genders, one of them qualified, takes the first
   (*el calor*).
+- A sense Wiktionary writes as a pointer with a meaning takes that meaning (*el cuarto*:
+  "synonym of sala (“room”)" → room; *te*: "dative of tú and vos: to you").
 - A shortened word takes the meaning of what it shortens (*goma*, from *goma de borrar*:
   eraser; *el cumple*: birthday), unless that is a slur or a curse. The definition Wiktionary
   adds after a female equivalent's translation is left out (*tía*: aunt), and so is a later
