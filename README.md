@@ -8,7 +8,7 @@ sources, listed below with their authors and licenses.
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
 | [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 109,830 words, 1,147,669 forms | English | 48 MB |
-| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,473 words, 101,593 forms | Spanish | 13 MB |
+| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,501 words, 101,625 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
 ## License
@@ -172,9 +172,15 @@ below).
 
 - English lemmas with their inflected forms; phrasal verbs with all their forms (*gave up*,
   *given up*).
-- Spanish translations from Spanish Wiktionary's meanings, kept when English Wiktionary's
-  translation table for the word's main sense confirms them; otherwise the table's own Spanish
-  words, the rare ones dropped by how often Tatoeba's Spanish uses them.
+- Spanish translations chosen among the words every source gives: Spanish Wiktionary's
+  meanings, English Wiktionary's translation table, and the Spanish–English dictionary read
+  backwards (*mortal*: mortal; deadly). Each is scored by how much more often than chance the
+  Spanish translations of Tatoeba's sentences with the word use it, how common it is, and how
+  many sources give it (*deadly*: mortal, not the archaic *exicial*; *teacher*: profesor).
+  A word English Wiktionary marks as archaic, slang or vulgar in that meaning can't come
+  first, and the Latin American word comes before Spain's (*computer*: computadora; *juice*:
+  jugo). Synonyms follow only when the sentences use them as well. Grammar words keep Spanish
+  Wiktionary's meanings that the table confirms.
 - Lowercase nouns that in running text are nearly always a person's name are left out
   (*tom*: Tom).
 - Where Wiktionary has several entries of different origin for a word (*date*: the day, or the
