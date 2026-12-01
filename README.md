@@ -258,6 +258,7 @@ All files share one schema (`reflexives` and `names` only in Spanish).
 | `phrases` | `head`, `rest`, `entry_id` | Multiword expressions by their first word, in any of its forms: `gave` + `up` → *give up*. A trailing `+inf` means the expression only counts before an infinitive. |
 | `reflexives` | `form`, `pronoun`, `entry_id` | Spanish: a verb form and the reflexive pronoun before it → the reflexive verb (`levanto` + `me` → *levantarse*). |
 | `names` | `head`, `name` | Spanish: places of several words, as written, keyed by their lowercased first word (`costa` → *Costa Rica*). |
+| `proper_names` | `form` | Spanish: one-word names spelled like a word, lowercased (`rosa`: *Rosa*; `quito`: *Quito*); capitalized in the middle of a sentence such a word is the name. |
 | `meta` | `key`, `value` | `translation_languages`, `language` (ISO 639-1) and `sources` (JSON: name, authors, license, links). |
 
 ### Examples
