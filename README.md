@@ -8,7 +8,7 @@ sources, listed below with their authors and licenses.
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
 | [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,137 words, 1,148,915 forms | English | 48 MB |
-| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,470 words, 101,576 forms | Spanish | 13 MB |
+| [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,428 words, 101,579 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
 ## License
@@ -204,7 +204,14 @@ below).
   fecha; *tear*: lágrima).
 - Phrasal verbs get up to three meanings, in the order of how often the Spanish translations of
   Tatoeba's sentences show them (*give up*: rendirse; abandonar).
-- Constructions followed by an infinitive (*be going to*, *have to*) are marked `+inf`.
+- Constructions followed by an infinitive (*be going to*, *have to*, *used to*) are marked
+  `+inf`; an expression with *be* has every form of it (*I am used to*).
+- Participles that Tatoeba's sentences use mostly as adjectives (after *very*, *be*, *feel*,
+  seldom before an object) are read as the adjective first (*surprised*: sorprendido;
+  *tired*: cansado), the others as the verb (*said*, *used*). Numbers come before the nouns
+  spelled the same (*four*), and a few forms are words of their own (*worse*: peor; *those*:
+  esos). Phrasal verbs Wiktionary marks only as taking no object are listed in
+  `intransitive_phrases`.
 - Up to two Tatoeba sentence pairs per word, chosen so their Spanish shows the translation, one
   per meaning first.
 - An importance score from how often Tatoeba's sentences use the word and its forms.
@@ -225,6 +232,12 @@ below).
   see `phrase_starts`), and some show another entry or translation first (*más que*: more than).
   Sixteen no source translates well were translated by hand (*tener cuidado*: to be careful;
   *hoy día*: nowadays).
+- 677 English expressions (in an American textbook, common in Tatoeba, and every one starting
+  with *to*) were reviewed the same way: 36 that texts use literally were removed (*to go*:
+  para llevar, found in every *want to go*; *to order*), 31 count only opening a sentence or as
+  the whole of one (*so long*, *I see*), and 53 translations changed (*to turn down*: rechazar;
+  disminuir). Seventeen no source translates well were translated by hand (*to ask out*: invitar
+  a salir; *little bit*: un poco, un poquito).
 
 **Finnish–Russian**
 
@@ -270,7 +283,8 @@ All files share one schema (`reflexives` and `names` only in Spanish).
 | `reflexives` | `form`, `pronoun`, `entry_id` | Spanish: a verb form and the reflexive pronoun before it → the reflexive verb (`levanto` + `me` → *levantarse*). |
 | `names` | `head`, `name` | Spanish: places of several words, as written, keyed by their lowercased first word (`costa` → *Costa Rica*). |
 | `proper_names` | `form` | Spanish: one-word names spelled like a word, lowercased (`rosa`: *Rosa*; `quito`: *Quito*); capitalized in the middle of a sentence such a word is the name. |
-| `phrase_starts` | `entry_id`, `alone` | Spanish: expressions that count only where they open a sentence (`alone` 0: *Es más, …*) or as the whole of one (`alone` 1: *¡Qué va!*, not *¿Qué va a hacer?*). |
+| `intransitive_phrases` | `entry_id` | English: phrasal verbs that take no object (*go on*, *grow up*); before a noun their particle is a preposition (*go on vacation*). |
+| `phrase_starts` | `entry_id`, `alone` | Spanish and English: expressions that count only where they open a sentence (`alone` 0: *Es más, …*) or as the whole of one (`alone` 1: *¡Qué va!*, not *¿Qué va a hacer?*; *I see.*). |
 | `meta` | `key`, `value` | `translation_languages`, `language` (ISO 639-1) and `sources` (JSON: name, authors, license, links). |
 
 ### Examples
