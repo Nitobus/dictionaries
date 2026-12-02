@@ -223,6 +223,8 @@ below).
   way, with example sentences: those texts use literally were removed (*ser de*, *ir de*,
   *de la casa*), some count only opening a sentence or as the whole of one (*es más*, *qué va*;
   see `phrase_starts`), and some show another entry or translation first (*más que*: more than).
+  Sixteen no source translates well were translated by hand (*tener cuidado*: to be careful;
+  *hoy día*: nowadays).
 
 **Finnish–Russian**
 
