@@ -150,6 +150,9 @@ below).
   subjunctive.
 - Where a form belongs to
   several words (*vino*: wine, or "came"), the reading Tatoeba's translations point to is preferred.
+  A spelling that is a rare noun and a common verb's form is read as the verb when Tatoeba's
+  Spanish hardly ever puts it after an article, a determiner or a preposition (*empiezo*,
+  *cierro*, *alquilo*; but *el paro*, *la bata*).
 - Where Tatoeba's translations of a word's sentences clearly point to a later sense than
   Wiktionary's first, that sense is used (*carne*: meat). Function words don't count as evidence,
   common words only beyond chance, phrasal verbs as a pair (*put on*). A verb's reflexive senses
