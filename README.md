@@ -7,7 +7,7 @@ sources, listed below with their authors and licenses.
 | File | Words | Translated into | Size |
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
-| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,110 words, 1,148,056 forms | English | 48 MB |
+| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,137 words, 1,148,915 forms | English | 48 MB |
 | [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,470 words, 101,576 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
@@ -135,7 +135,9 @@ below).
   de semana*); a noun Wiktionary gives two genders, one of them qualified, takes the first
   (*el calor*).
 - A sense Wiktionary writes as a pointer with a meaning takes that meaning (*el cuarto*:
-  "synonym of sala (“room”)" → room; *te*: "dative of tú and vos: to you").
+  "synonym of sala (“room”)" → room; *te*: "dative of tú and vos: to you"). A bare pointer
+  to a word or expression in the dictionary takes its meaning (*merecer la pena*: "alternative
+  form of valer la pena" → to be worth the effort; *el acabo*: "synonym of acabamiento").
 - A shortened word takes the meaning of what it shortens (*goma*, from *goma de borrar*:
   eraser; *el cumple*: birthday), unless that is a slur or a curse. The definition Wiktionary
   adds after a female equivalent's translation is left out (*tía*: aunt), and so is a later
@@ -217,6 +219,10 @@ below).
   checked the same way (*to quote*: citar; *distinto*: different), a handful of grammar words
   carry a short note instead (*will*: futuro: -é, -ás, -á), and entries that are no words to
   learn were removed (names filed as nouns, stray letters).
+- The 724 commonest Spanish expressions (in textbooks and in Tatoeba) were reviewed the same
+  way, with example sentences: those texts use literally were removed (*ser de*, *ir de*,
+  *de la casa*), some count only opening a sentence or as the whole of one (*es más*, *qué va*;
+  see `phrase_starts`), and some show another entry or translation first (*más que*: more than).
 
 **Finnish–Russian**
 
@@ -262,6 +268,7 @@ All files share one schema (`reflexives` and `names` only in Spanish).
 | `reflexives` | `form`, `pronoun`, `entry_id` | Spanish: a verb form and the reflexive pronoun before it → the reflexive verb (`levanto` + `me` → *levantarse*). |
 | `names` | `head`, `name` | Spanish: places of several words, as written, keyed by their lowercased first word (`costa` → *Costa Rica*). |
 | `proper_names` | `form` | Spanish: one-word names spelled like a word, lowercased (`rosa`: *Rosa*; `quito`: *Quito*); capitalized in the middle of a sentence such a word is the name. |
+| `phrase_starts` | `entry_id`, `alone` | Spanish: expressions that count only where they open a sentence (`alone` 0: *Es más, …*) or as the whole of one (`alone` 1: *¡Qué va!*, not *¿Qué va a hacer?*). |
 | `meta` | `key`, `value` | `translation_languages`, `language` (ISO 639-1) and `sources` (JSON: name, authors, license, links). |
 
 ### Examples
