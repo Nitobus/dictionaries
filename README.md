@@ -7,7 +7,7 @@ sources, listed below with their authors and licenses.
 | File | Words | Translated into | Size |
 |---|---|---|---|
 | [`swedish-russian.sqlite`](swedish-russian.sqlite) | Swedish, 119,192 words (32,998 translated), 878,904 forms | Russian | 44 MB |
-| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,137 words, 1,148,915 forms | English | 48 MB |
+| [`spanish-english.sqlite`](spanish-english.sqlite) | Spanish, 110,136 words, 1,148,889 forms | English | 48 MB |
 | [`english-spanish.sqlite`](english-spanish.sqlite) | English, 62,428 words, 101,579 forms | Spanish | 13 MB |
 | [`finnish-russian.sqlite`](finnish-russian.sqlite) | Finnish, 44,191 words (22,447 translated), 1,268,221 forms | Russian | 38 MB |
 
@@ -48,6 +48,7 @@ lists for language learners for nine languages*, Language Resources and Evaluati
 |---|---|---|---|
 | [English Wiktionary](https://en.wiktionary.org), extracted by [kaikki.org](https://kaikki.org/dictionary/Spanish/) | Wiktionary contributors; extraction by wiktextract (Tatu Ylönen) | Spanish words, forms, English translations, expressions | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Tatoeba](https://tatoeba.org) | Tatoeba contributors, named with each example | example sentences with translations; word frequencies | [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) |
+| [CEFR-J Wordlist 1.5](https://github.com/openlanguageprofiles/olp-en-cefrj) | Yukio Tono, Tokyo University of Foreign Studies | CEFR levels A1–B2 of 6,644 words, carried over from the English words they translate | free for research and commercial use with acknowledgement** |
 
 ### `english-spanish.sqlite`
 
@@ -190,6 +191,12 @@ below).
   words (*la Navidad*: Christmas).
 - Up to two short Tatoeba sentence pairs per word as examples.
 - An importance score from how often Tatoeba's sentences use the word and its forms.
+- CEFR levels A1–B2 carried over from the CEFR-J Wordlist, which lists English words: a word takes
+  the level of the English word it is the first translation of (*house* A1 → *casa*), or, when it
+  is common, of the English words of its first sense (*coche*: car). Numbers are A1; pronouns,
+  prepositions, conjunctions and interjections without a level, and the commonest words' main
+  readings, go by the importance score; a reflexive verb takes its base verb's level when the two
+  share a meaning (*lavarse*, not *recibirse*). An English level isn't always the Spanish one.
 
 **English–Spanish**
 
@@ -285,7 +292,7 @@ All files share one schema (`reflexives` and `names` only in Spanish).
 
 | Table | Columns | What it holds |
 |---|---|---|
-| `entries` | `id`, `lemma`, `pos`, `display`, `forms`, `translation`, `importance`, `examples`, `level` | One row per word or expression. `display` is the dictionary form as learners see it (*att tala*, *to go*). `forms` is a JSON list of `[label, form]` pairs. `translation` is comma-separated, meanings separated by `; `. `level` is a CEFR level 1 (A1) – 6 (C2), 0 when unknown (Swedish: the Kelly list; English: CEFR-J, A1–B2). Swedish only: `definition`, Lexin's Swedish explanation of a word it doesn't translate. |
+| `entries` | `id`, `lemma`, `pos`, `display`, `forms`, `translation`, `importance`, `examples`, `level` | One row per word or expression. `display` is the dictionary form as learners see it (*att tala*, *to go*). `forms` is a JSON list of `[label, form]` pairs. `translation` is comma-separated, meanings separated by `; `. `level` is a CEFR level 1 (A1) – 6 (C2), 0 when unknown (Swedish: the Kelly list; English: CEFR-J, A1–B2; Spanish: CEFR-J through the translations, A1–B2). Swedish only: `definition`, Lexin's Swedish explanation of a word it doesn't translate. |
 | `forms` | `form`, `entry_id`, `weak` | Every lowercased inflected form → its word. `weak = 1` marks a rare or secondary reading. Spanish also: `label`, the form's id in `labels`, 0 when none. |
 | `labels` | `id`, `label` | Spanish: what a form is, in Spanish grammar terms: *hablamos* → `Presente / Pretérito (nosotros)`, *casas* → `Plural`, *buena* → `Femenino`. |
 | `previous` | `display`, `pos`, `translation`, `entry_id` | Spanish and English: translations (and card forms) earlier versions of the file gave → the entry as it is now, so cards made with them can be updated (*la tía*, "aunt, the sister" → "aunt"). |
