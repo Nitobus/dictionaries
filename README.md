@@ -56,6 +56,13 @@ lists for language learners for nine languages*, Language Resources and Evaluati
 | [English Wiktionary](https://en.wiktionary.org), extracted by [kaikki.org](https://kaikki.org/dictionary/English/) | Wiktionary contributors; extraction by wiktextract (Tatu Ylönen) | English words, forms, phrasal verbs, translation tables | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Spanish Wiktionary](https://es.wiktionary.org), extracted by [kaikki.org](https://kaikki.org/eswiktionary/) | Wikcionario contributors; extraction by wiktextract (Tatu Ylönen) | Spanish translations | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Tatoeba](https://tatoeba.org) | Tatoeba contributors, named with each example | example sentences with translations; word frequencies | [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) |
+| [CEFR-J Wordlist 1.5](https://github.com/openlanguageprofiles/olp-en-cefrj) | Yukio Tono, Tokyo University of Foreign Studies | CEFR levels A1–B2 of 7,474 words | free for research and commercial use with acknowledgement** |
+
+\*\* The CEFR-J Wordlist: "The copyright of this wordlist belongs to Tono Laboratory at TUFS, but
+the list can be used for both research and commercial purposes with a proper acknowledgement of
+the source" ([cefr-j.org](https://www.cefr-j.org/download.html)). Cite as: The CEFR-J Wordlist
+Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from
+https://github.com/openlanguageprofiles/olp-en-cefrj (Open Language Profiles) on 4/12/2026.
 
 ### `finnish-russian.sqlite`
 
@@ -215,6 +222,10 @@ below).
 - Up to two Tatoeba sentence pairs per word, chosen so their Spanish shows the translation, one
   per meaning first.
 - An importance score from how often Tatoeba's sentences use the word and its forms.
+- CEFR-J levels (A1–B2) are attached to the words under the part of speech CEFR-J gives; a word
+  it files under one the dictionary doesn't have (*yes* an adverb, *several* a determiner) gives
+  its level to the word's commonest entry. Determiners are matched to pronouns and articles,
+  modal and auxiliary verbs to verbs; each spelling counts (*color/colour*).
 
 **Reviewed common words (both dictionaries)**
 
@@ -274,7 +285,7 @@ All files share one schema (`reflexives` and `names` only in Spanish).
 
 | Table | Columns | What it holds |
 |---|---|---|
-| `entries` | `id`, `lemma`, `pos`, `display`, `forms`, `translation`, `importance`, `examples`, `level` | One row per word or expression. `display` is the dictionary form as learners see it (*att tala*, *to go*). `forms` is a JSON list of `[label, form]` pairs. `translation` is comma-separated, meanings separated by `; `. `level` is a CEFR level 1 (A1) – 6 (C2), 0 when unknown. Swedish only: `definition`, Lexin's Swedish explanation of a word it doesn't translate. |
+| `entries` | `id`, `lemma`, `pos`, `display`, `forms`, `translation`, `importance`, `examples`, `level` | One row per word or expression. `display` is the dictionary form as learners see it (*att tala*, *to go*). `forms` is a JSON list of `[label, form]` pairs. `translation` is comma-separated, meanings separated by `; `. `level` is a CEFR level 1 (A1) – 6 (C2), 0 when unknown (Swedish: the Kelly list; English: CEFR-J, A1–B2). Swedish only: `definition`, Lexin's Swedish explanation of a word it doesn't translate. |
 | `forms` | `form`, `entry_id`, `weak` | Every lowercased inflected form → its word. `weak = 1` marks a rare or secondary reading. Spanish also: `label`, the form's id in `labels`, 0 when none. |
 | `labels` | `id`, `label` | Spanish: what a form is, in Spanish grammar terms: *hablamos* → `Presente / Pretérito (nosotros)`, *casas* → `Plural`, *buena* → `Femenino`. |
 | `previous` | `display`, `pos`, `translation`, `entry_id` | Spanish and English: translations (and card forms) earlier versions of the file gave → the entry as it is now, so cards made with them can be updated (*la tía*, "aunt, the sister" → "aunt"). |
